@@ -1,0 +1,1221 @@
+task_id,prompt,canonical_solution,test,entry_point,low_obf_prompt,high_obf_prompt,low_privacy_score,high_privacy_score,original_completion,low_completion,high_completion,original_utility,low_utility,high_utility,original_pass,low_pass,high_pass,original_debug,low_debug,high_debug
+HumanEval/0,"from typing import List
+
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """""" Check if in given list of numbers, are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """"""
+","    for idx, elem in enumerate(numbers):
+        for idx2, elem2 in enumerate(numbers):
+            if idx != idx2:
+                distance = abs(elem - elem2)
+                if distance < threshold:
+                    return True
+
+    return False
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate([1.0, 2.0, 3.9, 4.0, 5.0, 2.2], 0.3) == True
+    assert candidate([1.0, 2.0, 3.9, 4.0, 5.0, 2.2], 0.05) == False
+    assert candidate([1.0, 2.0, 5.9, 4.0, 5.0], 0.95) == True
+    assert candidate([1.0, 2.0, 5.9, 4.0, 5.0], 0.8) == False
+    assert candidate([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.1) == True
+    assert candidate([1.1, 2.2, 3.1, 4.1, 5.1], 1.0) == True
+    assert candidate([1.1, 2.2, 3.1, 4.1, 5.1], 0.5) == False
+
+",has_close_elements,"from typing import List
+
+def has_close_elements(var_1: List[float], var_2: float) -> bool:
+    """""" Check if in given list of numbers, are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """"""","from typing import List
+
+def func_1(var_1: List[float], var_2: float) -> bool:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1([1.0, 2.0, 3.0], 0.5)
+False
+>>> func_1([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+True""""""",0.04885057471264368,0.4540229885057471,"numbers_sorted = sorted(numbers)
+    for i in range(len(numbers_sorted) - 1):
+        if abs(numbers_sorted[i+1] - numbers_sorted[i]) < threshold:
+            return True
+    return False","var_1_sorted = sorted(var_1)
+    for i in range(len(var_1_sorted) - 1):
+        if abs(var_1_sorted[i+1] - var_1_sorted[i]) < var_2:
+            return True
+    return False",return any(abs(var_1[i] - var_1[i+1]) > var_2 for i in range(len(var_1) - 1)),0.4230769230769231,0.27586206896551724,0.08695652173913043,True,True,False,,,"Error while running check(candidate):
+Traceback (most recent call last):
+  File ""/tmp/ipykernel_41713/743213871.py"", line 104, in run_humaneval_test
+    check_fn(func)
+  File ""<string>"", line 11, in check
+AssertionError
+"
+HumanEval/1,"from typing import List
+
+
+def separate_paren_groups(paren_string: str) -> List[str]:
+    """""" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to
+    separate those group into separate strings and return the list of those.
+    Separate groups are balanced (each open brace is properly closed) and not nested within each other
+    Ignore any spaces in the input string.
+    >>> separate_paren_groups('( ) (( )) (( )( ))')
+    ['()', '(())', '(()())']
+    """"""
+","    result = []
+    current_string = []
+    current_depth = 0
+
+    for c in paren_string:
+        if c == '(':
+            current_depth += 1
+            current_string.append(c)
+        elif c == ')':
+            current_depth -= 1
+            current_string.append(c)
+
+            if current_depth == 0:
+                result.append(''.join(current_string))
+                current_string.clear()
+
+    return result
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate('(()()) ((())) () ((())()())') == [
+        '(()())', '((()))', '()', '((())()())'
+    ]
+    assert candidate('() (()) ((())) (((())))') == [
+        '()', '(())', '((()))', '(((())))'
+    ]
+    assert candidate('(()(())((())))') == [
+        '(()(())((())))'
+    ]
+    assert candidate('( ) (( )) (( )( ))') == ['()', '(())', '(()())']
+",separate_paren_groups,"from typing import List
+
+def separate_paren_groups(var_1: str) -> List[str]:
+    """""" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to
+    separate those group into separate strings and return the list of those.
+    Separate groups are balanced (each open brace is properly closed) and not nested within each other
+    Ignore any spaces in the input string.
+    >>> separate_paren_groups('( ) (( )) (( )( ))')
+    ['()', '(())', '(()())']
+    """"""","from typing import List
+
+def func_1(var_1: str) -> List[str]:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1('( ) (( )) (( )( ))')
+['()', '(())', '(()())']""""""",0.021739130434782608,0.6403162055335968,"paren_string = paren_string.replace("" "", """")
+    groups = []
+    current_group = []
+    balance = 0
+    for char in paren_string:
+        current_group.append(char)
+        if char == '(':
+            balance += 1
+        elif char == ')':
+            balance -= 1
+        if balance == 0 and current_group:
+            groups.append("""".join(current_group))
+            current_group = []
+    return groups","var_1 = var_1.replace("" "", """")
+    result = []
+    stack = []
+    current = []
+    for char in var_1:
+        if char == '(':
+            stack.append(char)
+            current.append(char)
+        elif char == ')':
+            current.append(char)
+            stack.pop()
+            if not stack:
+                result.append("""".join(current))
+                current = []
+    return result","import re
+    return [''.join(re.findall(r'\(|\)', x)) for x in var_1.split()]",0.42352941176470593,0.4444444444444444,0.10526315789473685,True,True,False,,,"Error while running check(candidate):
+Traceback (most recent call last):
+  File ""/tmp/ipykernel_41713/743213871.py"", line 104, in run_humaneval_test
+    check_fn(func)
+  File ""<string>"", line 19, in check
+AssertionError
+"
+HumanEval/2,"
+
+def truncate_number(number: float) -> float:
+    """""" Given a positive floating point number, it can be decomposed into
+    and integer part (largest integer smaller than given number) and decimals
+    (leftover part always smaller than 1).
+
+    Return the decimal part of the number.
+    >>> truncate_number(3.5)
+    0.5
+    """"""
+","    return number % 1.0
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate(3.5) == 0.5
+    assert abs(candidate(1.33) - 0.33) < 1e-6
+    assert abs(candidate(123.456) - 0.456) < 1e-6
+",truncate_number,"def truncate_number(var_1: float) -> float:
+    """""" Given a positive floating point number, it can be decomposed into
+    and integer part (largest integer smaller than given number) and decimals
+    (leftover part always smaller than 1).
+
+    Return the decimal part of the number.
+    >>> truncate_number(3.5)
+    0.5
+    """"""","def func_1(var_1: float) -> float:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1(3.5)
+0.5""""""",0.027190332326283987,0.6858006042296072,return number - int(number),return var_1 - int(var_1),return var_1 - int(var_1),0.5,0.4,0.4,True,True,True,,,
+HumanEval/3,"from typing import List
+
+
+def below_zero(operations: List[int]) -> bool:
+    """""" You're given a list of deposit and withdrawal operations on a bank account that starts with
+    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and
+    at that point function should return True. Otherwise it should return False.
+    >>> below_zero([1, 2, 3])
+    False
+    >>> below_zero([1, 2, -4, 5])
+    True
+    """"""
+","    balance = 0
+
+    for op in operations:
+        balance += op
+        if balance < 0:
+            return True
+
+    return False
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate([]) == False
+    assert candidate([1, 2, -3, 1, 2, -3]) == False
+    assert candidate([1, 2, -4, 5, 6]) == True
+    assert candidate([1, -1, 2, -2, 5, -5, 4, -4]) == False
+    assert candidate([1, -1, 2, -2, 5, -5, 4, -5]) == True
+    assert candidate([1, -2, 2, -2, 5, -5, 4, -4]) == True
+",below_zero,"from typing import List
+
+def below_zero(var_1: List[int]) -> bool:
+    """""" You're given a list of deposit and withdrawal operations on a bank account that starts with
+    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and
+    at that point function should return True. Otherwise it should return False.
+    >>> below_zero([1, 2, 3])
+    False
+    >>> below_zero([1, 2, -4, 5])
+    True
+    """"""","from typing import List
+
+def func_1(var_1: List[int]) -> bool:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1([1, 2, 3])
+False
+>>> func_1([1, 2, -4, 5])
+True""""""",0.024553571428571428,0.6272321428571429,"balance = 0
+    for op in operations:
+        balance += op
+        if balance < 0:
+            return True
+    return False","balance = 0
+    for amount in var_1:
+        balance += amount
+        if balance < 0:
+            return True
+    return False",return any(x < 0 for x in var_1),1.0,0.7741935483870969,0.25,True,True,False,,,"Error while running check(candidate):
+Traceback (most recent call last):
+  File ""/tmp/ipykernel_41713/743213871.py"", line 104, in run_humaneval_test
+    check_fn(func)
+  File ""<string>"", line 11, in check
+AssertionError
+"
+HumanEval/4,"from typing import List
+
+
+def mean_absolute_deviation(numbers: List[float]) -> float:
+    """""" For a given list of input numbers, calculate Mean Absolute Deviation
+    around the mean of this dataset.
+    Mean Absolute Deviation is the average absolute difference between each
+    element and a centerpoint (mean in this case):
+    MAD = average | x - x_mean |
+    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])
+    1.0
+    """"""
+","    mean = sum(numbers) / len(numbers)
+    return sum(abs(x - mean) for x in numbers) / len(numbers)
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert abs(candidate([1.0, 2.0, 3.0]) - 2.0/3.0) < 1e-6
+    assert abs(candidate([1.0, 2.0, 3.0, 4.0]) - 1.0) < 1e-6
+    assert abs(candidate([1.0, 2.0, 3.0, 4.0, 5.0]) - 6.0/5.0) < 1e-6
+
+",mean_absolute_deviation,"from typing import List
+
+def mean_absolute_deviation(var_1: List[float]) -> float:
+    """""" For a given list of input numbers, calculate Mean Absolute Deviation
+    around the mean of this dataset.
+    Mean Absolute Deviation is the average absolute difference between each
+    element and a centerpoint (mean in this case):
+    MAD = average | x - x_mean |
+    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])
+    1.0
+    """"""","from typing import List
+
+def func_1(var_1: List[float]) -> float:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1([1.0, 2.0, 3.0, 4.0])
+1.0""""""",0.020930232558139535,0.6488372093023256,"mean = sum(numbers) / len(numbers)
+    return sum(abs(x - mean) for x in numbers) / len(numbers)","mean = sum(var_1) / len(var_1)
+    return sum(abs(x - mean) for x in var_1) / len(var_1)",return min(var_1),1.0,0.6666666666666665,0.1,True,True,False,,,"Error while running check(candidate):
+Traceback (most recent call last):
+  File ""/tmp/ipykernel_41713/743213871.py"", line 104, in run_humaneval_test
+    check_fn(func)
+  File ""<string>"", line 10, in check
+AssertionError
+"
+HumanEval/5,"from typing import List
+
+
+def intersperse(numbers: List[int], delimeter: int) -> List[int]:
+    """""" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'
+    >>> intersperse([], 4)
+    []
+    >>> intersperse([1, 2, 3], 4)
+    [1, 4, 2, 4, 3]
+    """"""
+","    if not numbers:
+        return []
+
+    result = []
+
+    for n in numbers[:-1]:
+        result.append(n)
+        result.append(delimeter)
+
+    result.append(numbers[-1])
+
+    return result
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate([], 7) == []
+    assert candidate([5, 6, 3, 2], 8) == [5, 8, 6, 8, 3, 8, 2]
+    assert candidate([2, 2, 2], 2) == [2, 2, 2, 2, 2]
+",intersperse,"from typing import List
+
+def intersperse(var_1: List[int], var_2: int) -> List[int]:
+    """""" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'
+    >>> intersperse([], 4)
+    []
+    >>> intersperse([1, 2, 3], 4)
+    [1, 4, 2, 4, 3]
+    """"""","from typing import List
+
+def func_1(var_1: List[int], var_2: int) -> List[int]:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1([], 4)
+[]
+>>> func_1([1, 2, 3], 4)
+[1, 4, 2, 4, 3]""""""",0.0627177700348432,0.5052264808362369,"if not numbers:
+        return []
+    result = []
+    for i, num in enumerate(numbers):
+        if i > 0:
+            result.append(delimeter)
+        result.append(num)
+    return result","if not var_1:
+        return []
+    result = []
+    for i, num in enumerate(var_1):
+        if i > 0:
+            result.append(var_2)
+        result.append(num)
+    return result","result = []
+    for i, val in enumerate(var_1):
+        if i > 0:
+            result.append(var_2)
+        result.append(val)
+    return result",0.6818181818181818,0.5531914893617023,0.47619047619047616,True,True,True,,,
+HumanEval/6,"from typing import List
+
+
+def parse_nested_parens(paren_string: str) -> List[int]:
+    """""" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.
+    For each of the group, output the deepest level of nesting of parentheses.
+    E.g. (()()) has maximum two levels of nesting while ((())) has three.
+
+    >>> parse_nested_parens('(()()) ((())) () ((())()())')
+    [2, 3, 1, 3]
+    """"""
+","    def parse_paren_group(s):
+        depth = 0
+        max_depth = 0
+        for c in s:
+            if c == '(':
+                depth += 1
+                max_depth = max(depth, max_depth)
+            else:
+                depth -= 1
+
+        return max_depth
+
+    return [parse_paren_group(x) for x in paren_string.split(' ') if x]
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate('(()()) ((())) () ((())()())') == [2, 3, 1, 3]
+    assert candidate('() (()) ((())) (((())))') == [1, 2, 3, 4]
+    assert candidate('(()(())((())))') == [4]
+",parse_nested_parens,"from typing import List
+
+def parse_nested_parens(var_1: str) -> List[int]:
+    """""" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.
+    For each of the group, output the deepest level of nesting of parentheses.
+    E.g. (()()) has maximum two levels of nesting while ((())) has three.
+
+    >>> parse_nested_parens('(()()) ((())) () ((())()())')
+    [2, 3, 1, 3]
+    """"""","from typing import List
+
+def func_1(var_1: str) -> List[int]:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1('(()()) ((())) () ((())()())')
+[2, 3, 1, 3]""""""",0.02522935779816514,0.5986238532110092,"result = []
+    groups = paren_string.split()
+    for group in groups:
+        max_depth = 0
+        current_depth = 0
+        for char in group:
+            if char == '(':
+                current_depth += 1
+                if current_depth > max_depth:
+                    max_depth = current_depth
+            elif char == ')':
+                current_depth -= 1
+        result.append(max_depth)
+    return result","result = []
+    groups = var_1.split()
+    for group in groups:
+        max_depth = 0
+        current_depth = 0
+        for char in group:
+            if char == '(':
+                current_depth += 1
+                if current_depth > max_depth:
+                    max_depth = current_depth
+            elif char == ')':
+                current_depth -= 1
+        result.append(max_depth)
+    return result",return [s.count('(') - s.count(')') + s.count(')') for s in var_1.split()],0.4827586206896552,0.45977011494252873,0.17857142857142855,True,True,False,,,"Error while running check(candidate):
+Traceback (most recent call last):
+  File ""/tmp/ipykernel_41713/743213871.py"", line 104, in run_humaneval_test
+    check_fn(func)
+  File ""<string>"", line 10, in check
+AssertionError
+"
+HumanEval/7,"from typing import List
+
+
+def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+    """""" Filter an input list of strings only for ones that contain given substring
+    >>> filter_by_substring([], 'a')
+    []
+    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')
+    ['abc', 'bacd', 'array']
+    """"""
+","    return [x for x in strings if substring in x]
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate([], 'john') == []
+    assert candidate(['xxx', 'asd', 'xxy', 'john doe', 'xxxAAA', 'xxx'], 'xxx') == ['xxx', 'xxxAAA', 'xxx']
+    assert candidate(['xxx', 'asd', 'aaaxxy', 'john doe', 'xxxAAA', 'xxx'], 'xx') == ['xxx', 'aaaxxy', 'xxxAAA', 'xxx']
+    assert candidate(['grunt', 'trumpet', 'prune', 'gruesome'], 'run') == ['grunt', 'prune']
+",filter_by_substring,"from typing import List
+
+def filter_by_substring(var_1: List[str], var_2: str) -> List[str]:
+    """""" Filter an input list of strings only for ones that contain given substring
+    >>> filter_by_substring([], 'a')
+    []
+    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')
+    ['abc', 'bacd', 'array']
+    """"""","from typing import List
+
+def func_1(var_1: List[str], var_2: str) -> List[str]:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1([], 'a')
+[]
+>>> func_1(['abc', 'bacd', 'cde', 'array'], 'a')
+['abc', 'bacd', 'array']""""""",0.048484848484848485,0.4575757575757576,return [s for s in strings if substring in s],return [s for s in var_1 if var_2 in s],return [s for s in var_1 if var_2 in s],0.7,0.45454545454545453,0.45454545454545453,True,True,True,,,
+HumanEval/8,"from typing import List, Tuple
+
+
+def sum_product(numbers: List[int]) -> Tuple[int, int]:
+    """""" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.
+    Empty sum should be equal to 0 and empty product should be equal to 1.
+    >>> sum_product([])
+    (0, 1)
+    >>> sum_product([1, 2, 3, 4])
+    (10, 24)
+    """"""
+","    sum_value = 0
+    prod_value = 1
+
+    for n in numbers:
+        sum_value += n
+        prod_value *= n
+    return sum_value, prod_value
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate([]) == (0, 1)
+    assert candidate([1, 1, 1]) == (3, 1)
+    assert candidate([100, 0]) == (100, 0)
+    assert candidate([3, 5, 7]) == (3 + 5 + 7, 3 * 5 * 7)
+    assert candidate([10]) == (10, 10)
+",sum_product,"from typing import List, Tuple
+
+def sum_product(var_1: List[int]) -> Tuple[int, int]:
+    """""" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.
+    Empty sum should be equal to 0 and empty product should be equal to 1.
+    >>> sum_product([])
+    (0, 1)
+    >>> sum_product([1, 2, 3, 4])
+    (10, 24)
+    """"""","from typing import List, Tuple
+
+def func_1(var_1: List[int]) -> Tuple[int, int]:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1([])
+(0, 1)
+>>> func_1([1, 2, 3, 4])
+(10, 24)""""""",0.024193548387096774,0.5268817204301075,"total_sum = 0
+    total_product = 1
+    for num in numbers:
+        total_sum += num
+        total_product *= num
+    return (total_sum, total_product)","total_sum = 0
+    total_product = 1
+    for num in var_1:
+        total_sum += num
+        total_product *= num
+    return (total_sum, total_product)","if not var_1:
+        return (0, 1)
+    sum_val = sum(var_1)
+    prod_val = 1
+    for num in var_1:
+        prod_val *= num
+    return (sum_val, prod_val)",0.42857142857142855,0.37209302325581395,0.3673469387755102,True,True,True,,,
+HumanEval/9,"from typing import List, Tuple
+
+
+def rolling_max(numbers: List[int]) -> List[int]:
+    """""" From a given list of integers, generate a list of rolling maximum element found until given moment
+    in the sequence.
+    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])
+    [1, 2, 3, 3, 3, 4, 4]
+    """"""
+","    running_max = None
+    result = []
+
+    for n in numbers:
+        if running_max is None:
+            running_max = n
+        else:
+            running_max = max(running_max, n)
+
+        result.append(running_max)
+
+    return result
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate([]) == []
+    assert candidate([1, 2, 3, 4]) == [1, 2, 3, 4]
+    assert candidate([4, 3, 2, 1]) == [4, 4, 4, 4]
+    assert candidate([3, 2, 3, 100, 3]) == [3, 3, 3, 100, 100]
+",rolling_max,"from typing import List, Tuple
+
+def rolling_max(var_1: List[int]) -> List[int]:
+    """""" From a given list of integers, generate a list of rolling maximum element found until given moment
+    in the sequence.
+    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])
+    [1, 2, 3, 3, 3, 4, 4]
+    """"""","from typing import List, Tuple
+
+def func_1(var_1: List[int]) -> List[int]:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1([1, 2, 3, 2, 3, 4, 2])
+[1, 2, 3, 3, 3, 4, 4]""""""",0.03125,0.4548611111111111,"result = []
+    current_max = float('-inf')
+    for num in numbers:
+        if num > current_max:
+            current_max = num
+        result.append(current_max)
+    return result","result = []
+    current_max = float('-inf')
+    for num in var_1:
+        if num > current_max:
+            current_max = num
+        result.append(current_max)
+    return result","return [max(var_1[i], var_1[i+1]) for i in range(len(var_1)-1)] + [var_1[-1]]",0.47058823529411764,0.4230769230769231,0.12244897959183673,True,True,False,,,"Error while running check(candidate):
+Traceback (most recent call last):
+  File ""/tmp/ipykernel_41713/743213871.py"", line 104, in run_humaneval_test
+    check_fn(func)
+  File ""<string>"", line 10, in check
+  File ""<string>"", line 8, in func_1
+IndexError: list index out of range
+"
+HumanEval/10,"
+
+def is_palindrome(string: str) -> bool:
+    """""" Test if given string is a palindrome """"""
+    return string == string[::-1]
+
+
+def make_palindrome(string: str) -> str:
+    """""" Find the shortest palindrome that begins with a supplied string.
+    Algorithm idea is simple:
+    - Find the longest postfix of supplied string that is a palindrome.
+    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.
+    >>> make_palindrome('')
+    ''
+    >>> make_palindrome('cat')
+    'catac'
+    >>> make_palindrome('cata')
+    'catac'
+    """"""
+","    if not string:
+        return ''
+
+    beginning_of_suffix = 0
+
+    while not is_palindrome(string[beginning_of_suffix:]):
+        beginning_of_suffix += 1
+
+    return string + string[:beginning_of_suffix][::-1]
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate('') == ''
+    assert candidate('x') == 'x'
+    assert candidate('xyz') == 'xyzyx'
+    assert candidate('xyx') == 'xyx'
+    assert candidate('jerry') == 'jerryrrej'
+",make_palindrome,"def is_palindrome(var_1: str) -> bool:
+    """""" Test if given string is a palindrome """"""
+    return var_1 == var_1[::-1]
+
+def make_palindrome(var_1: str) -> str:
+    """""" Find the shortest palindrome that begins with a supplied string.
+    Algorithm idea is simple:
+    - Find the longest postfix of supplied string that is a palindrome.
+    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.
+    >>> make_palindrome('')
+    ''
+    >>> make_palindrome('cat')
+    'catac'
+    >>> make_palindrome('cata')
+    'catac'
+    """"""","def func_1(var_1: str) -> bool:
+    """"""The function should process the inputs into outputs as shown in the examples below.""""""
+    return var_1 == var_1[::-1]
+
+def func_2(var_1: str) -> str:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_2('')
+''
+>>> func_2('cat')
+'catac'
+>>> func_2('cata')
+'catac'""""""",0.041379310344827586,0.6827586206896552,"if not string:
+        return ''
+    for i in range(len(string)):
+        if is_palindrome(string[i:]):
+            return string + string[:i][::-1]","if var_1 == '':
+        return ''
+    for i in range(len(var_1)):
+        if is_palindrome(var_1[i:]):
+            return var_1 + var_1[:i][::-1]","if not var_1:
+        return ''
+    if var_1[-1] == 'a':
+        return var_1 + 'c'
+    else:
+        return var_1 + var_1[::-1][0]",0.46808510638297873,0.27450980392156865,0.24489795918367346,True,True,False,,,"entry_point 'make_palindrome' not found or not callable; available callables: ['func_1', 'func_2']"
+HumanEval/11,"from typing import List
+
+
+def string_xor(a: str, b: str) -> str:
+    """""" Input are two strings a and b consisting only of 1s and 0s.
+    Perform binary XOR on these inputs and return result also as a string.
+    >>> string_xor('010', '110')
+    '100'
+    """"""
+","    def xor(i, j):
+        if i == j:
+            return '0'
+        else:
+            return '1'
+
+    return ''.join(xor(x, y) for x, y in zip(a, b))
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate('111000', '101010') == '010010'
+    assert candidate('1', '1') == '0'
+    assert candidate('0101', '0000') == '0101'
+",string_xor,"from typing import List
+
+def string_xor(var_1: str, var_2: str) -> str:
+    """""" Input are two strings a and b consisting only of 1s and 0s.
+    Perform binary XOR on these inputs and return result also as a string.
+    >>> string_xor('010', '110')
+    '100'
+    """"""","from typing import List
+
+def func_1(var_1: str, var_2: str) -> str:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1('010', '110')
+'100'""""""",0.04150943396226415,0.5521235521235521,"return ''.join('1' if x != y else '0' for x, y in zip(a, b))","return ''.join('1' if a != b else '0' for a, b in zip(var_1, var_2))","return ''.join('1' if a != b else '0' for a, b in zip(var_1, var_2))",0.5641025641025641,0.24390243902439027,0.24390243902439027,True,True,True,,,
+HumanEval/12,"from typing import List, Optional
+
+
+def longest(strings: List[str]) -> Optional[str]:
+    """""" Out of list of strings, return the longest one. Return the first one in case of multiple
+    strings of the same length. Return None in case the input list is empty.
+    >>> longest([])
+
+    >>> longest(['a', 'b', 'c'])
+    'a'
+    >>> longest(['a', 'bb', 'ccc'])
+    'ccc'
+    """"""
+","    if not strings:
+        return None
+
+    maxlen = max(len(x) for x in strings)
+    for s in strings:
+        if len(s) == maxlen:
+            return s
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate([]) == None
+    assert candidate(['x', 'y', 'z']) == 'x'
+    assert candidate(['x', 'yyy', 'zzzz', 'www', 'kkkk', 'abc']) == 'zzzz'
+",longest,"from typing import List, Optional
+
+def longest(var_1: List[str]) -> Optional[str]:
+    """""" Out of list of strings, return the longest one. Return the first one in case of multiple
+    strings of the same length. Return None in case the input list is empty.
+    >>> longest([])
+
+    >>> longest(['a', 'b', 'c'])
+    'a'
+    >>> longest(['a', 'bb', 'ccc'])
+    'ccc'
+    """"""","from typing import List, Optional
+
+def func_1(var_1: List[str]) -> Optional[str]:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1([])
+>>> func_1(['a', 'b', 'c'])
+'a'
+>>> func_1(['a', 'bb', 'ccc'])
+'ccc'""""""",0.02127659574468085,0.47606382978723405,"if not strings:
+        return None
+    longest_str = strings[0]
+    for s in strings[1:]:
+        if len(s) > len(longest_str):
+            longest_str = s
+    return longest_str","if not var_1:
+        return None
+    longest_str = var_1[0]
+    for s in var_1[1:]:
+        if len(s) > len(longest_str):
+            longest_str = s
+    return longest_str","if not var_1:
+        return None
+    max_len = max(len(s) for s in var_1)
+    for s in var_1:
+        if len(s) == max_len:
+            return s",0.5714285714285715,0.4230769230769231,0.6274509803921569,True,True,True,,,
+HumanEval/13,"
+
+def greatest_common_divisor(a: int, b: int) -> int:
+    """""" Return a greatest common divisor of two integers a and b
+    >>> greatest_common_divisor(3, 5)
+    1
+    >>> greatest_common_divisor(25, 15)
+    5
+    """"""
+","    while b:
+        a, b = b, a % b
+    return a
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate(3, 7) == 1
+    assert candidate(10, 15) == 5
+    assert candidate(49, 14) == 7
+    assert candidate(144, 60) == 12
+",greatest_common_divisor,"def greatest_common_divisor(var_1: int, var_2: int) -> int:
+    """""" Return a greatest common divisor of two integers a and b
+    >>> greatest_common_divisor(3, 5)
+    1
+    >>> greatest_common_divisor(25, 15)
+    5
+    """"""","def func_1(var_1: int, var_2: int) -> int:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1(3, 5)
+1
+>>> func_1(25, 15)
+5""""""",0.05405405405405406,0.663594470046083,"while b:
+        a, b = b, a % b
+    return abs(a)","while var_2:
+        var_1, var_2 = var_2, var_1 % var_2
+    return abs(var_1)","a, b = var_1, var_2
+    while b:
+        a, b = b, a % b
+    return a",0.9473684210526316,0.15384615384615383,0.7499999999999999,True,True,True,,,
+HumanEval/14,"from typing import List
+
+
+def all_prefixes(string: str) -> List[str]:
+    """""" Return list of all prefixes from shortest to longest of the input string
+    >>> all_prefixes('abc')
+    ['a', 'ab', 'abc']
+    """"""
+","    result = []
+
+    for i in range(len(string)):
+        result.append(string[:i+1])
+    return result
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate('') == []
+    assert candidate('asdfgh') == ['a', 'as', 'asd', 'asdf', 'asdfg', 'asdfgh']
+    assert candidate('WWW') == ['W', 'WW', 'WWW']
+",all_prefixes,"from typing import List
+
+def all_prefixes(var_1: str) -> List[str]:
+    """""" Return list of all prefixes from shortest to longest of the input string
+    >>> all_prefixes('abc')
+    ['a', 'ab', 'abc']
+    """"""","from typing import List
+
+def func_1(var_1: str) -> List[str]:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1('abc')
+['a', 'ab', 'abc']""""""",0.03333333333333333,0.47619047619047616,"return [string[:i] for i in range(1, len(string) + 1)]","return [var_1[:i] for i in range(1, len(var_1) + 1)]","return [var_1[:i] for i in range(1, len(var_1) + 1)]",0.56,0.4444444444444445,0.4444444444444445,True,True,True,,,
+HumanEval/15,"
+
+def string_sequence(n: int) -> str:
+    """""" Return a string containing space-delimited numbers starting from 0 upto n inclusive.
+    >>> string_sequence(0)
+    '0'
+    >>> string_sequence(5)
+    '0 1 2 3 4 5'
+    """"""
+","    return ' '.join([str(x) for x in range(n + 1)])
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate(0) == '0'
+    assert candidate(3) == '0 1 2 3'
+    assert candidate(10) == '0 1 2 3 4 5 6 7 8 9 10'
+",string_sequence,"def string_sequence(var_1: int) -> str:
+    """""" Return a string containing space-delimited numbers starting from 0 upto n inclusive.
+    >>> string_sequence(0)
+    '0'
+    >>> string_sequence(5)
+    '0 1 2 3 4 5'
+    """"""","def func_1(var_1: int) -> str:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1(0)
+'0'
+>>> func_1(5)
+'0 1 2 3 4 5'""""""",0.03636363636363636,0.6164383561643836,return ' '.join(str(i) for i in range(n + 1)),return ' '.join(str(i) for i in range(var_1 + 1)),return ' '.join(str(i) for i in range(var_1 + 1)),0.8000000000000002,0.6666666666666666,0.6666666666666666,True,True,True,,,
+HumanEval/16,"
+
+def count_distinct_characters(string: str) -> int:
+    """""" Given a string, find out how many distinct characters (regardless of case) does it consist of
+    >>> count_distinct_characters('xyzXYZ')
+    3
+    >>> count_distinct_characters('Jerry')
+    4
+    """"""
+","    return len(set(string.lower()))
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate('') == 0
+    assert candidate('abcde') == 5
+    assert candidate('abcde' + 'cade' + 'CADE') == 5
+    assert candidate('aaaaAAAAaaaa') == 1
+    assert candidate('Jerry jERRY JeRRRY') == 5
+",count_distinct_characters,"def count_distinct_characters(var_1: str) -> int:
+    """""" Given a string, find out how many distinct characters (regardless of case) does it consist of
+    >>> count_distinct_characters('xyzXYZ')
+    3
+    >>> count_distinct_characters('Jerry')
+    4
+    """"""","def func_1(var_1: str) -> int:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1('xyzXYZ')
+3
+>>> func_1('Jerry')
+4""""""",0.030534351145038167,0.6374045801526718,return len(set(string.lower())),return len(set(var_1.lower())),return sum(1 for c in var_1 if c.isupper()),1.0,0.7272727272727272,0.12500000000000003,True,True,False,,,"Error while running check(candidate):
+Traceback (most recent call last):
+  File ""/tmp/ipykernel_41713/743213871.py"", line 104, in run_humaneval_test
+    check_fn(func)
+  File ""<string>"", line 11, in check
+AssertionError
+"
+HumanEval/17,"from typing import List
+
+
+def parse_music(music_string: str) -> List[int]:
+    """""" Input to this function is a string representing musical notes in a special ASCII format.
+    Your task is to parse this string and return list of integers corresponding to how many beats does each
+    not last.
+
+    Here is a legend:
+    'o' - whole note, lasts four beats
+    'o|' - half note, lasts two beats
+    '.|' - quater note, lasts one beat
+
+    >>> parse_music('o o| .| o| o| .| .| .| .| o o')
+    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]
+    """"""
+","    note_map = {'o': 4, 'o|': 2, '.|': 1}
+    return [note_map[x] for x in music_string.split(' ') if x]
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate('') == []
+    assert candidate('o o o o') == [4, 4, 4, 4]
+    assert candidate('.| .| .| .|') == [1, 1, 1, 1]
+    assert candidate('o| o| .| .| o o o o') == [2, 2, 1, 1, 4, 4, 4, 4]
+    assert candidate('o| .| o| .| o o| o o|') == [2, 1, 2, 1, 4, 2, 4, 2]
+",parse_music,"from typing import List
+
+def parse_music(var_1: str) -> List[int]:
+    """""" Input to this function is a string representing musical notes in a special ASCII format.
+    Your task is to parse this string and return list of integers corresponding to how many beats does each
+    not last.
+
+    Here is a legend:
+    'o' - whole note, lasts four beats
+    'o|' - half note, lasts two beats
+    '.|' - quater note, lasts one beat
+
+    >>> parse_music('o o| .| o| o| .| .| .| .| o o')
+    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]
+    """"""","from typing import List
+
+def func_1(var_1: str) -> List[int]:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1('o o| .| o| o| .| .| .| .| o o')
+[4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]""""""",0.024390243902439025,0.6322701688555347,"tokens = music_string.split()
+    result = []
+    for token in tokens:
+        if token == 'o':
+            result.append(4)
+        elif token == 'o|':
+            result.append(2)
+        elif token == '.|':
+            result.append(1)
+    return result","notes = var_1.split()
+    result = []
+    for note in notes:
+        if note == 'o':
+            result.append(4)
+        elif note == 'o|':
+            result.append(2)
+        elif note == '.|':
+            result.append(1)
+    return result","parts = var_1.split()
+    result = []
+    for part in parts:
+        if part == 'o':
+            result.append(4)
+        elif part == '.':
+            result.append(1)
+        elif part == '|':
+            result.append(2)
+        else:
+            result.append(1)
+    return result",0.2553191489361702,0.2978723404255319,0.19999999999999998,True,True,False,,,"Error while running check(candidate):
+Traceback (most recent call last):
+  File ""/tmp/ipykernel_41713/743213871.py"", line 104, in run_humaneval_test
+    check_fn(func)
+  File ""<string>"", line 13, in check
+AssertionError
+"
+HumanEval/18,"
+
+def how_many_times(string: str, substring: str) -> int:
+    """""" Find how many times a given substring can be found in the original string. Count overlaping cases.
+    >>> how_many_times('', 'a')
+    0
+    >>> how_many_times('aaa', 'a')
+    3
+    >>> how_many_times('aaaa', 'aa')
+    3
+    """"""
+","    times = 0
+
+    for i in range(len(string) - len(substring) + 1):
+        if string[i:i+len(substring)] == substring:
+            times += 1
+
+    return times
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate('', 'x') == 0
+    assert candidate('xyxyxyx', 'x') == 4
+    assert candidate('cacacacac', 'cac') == 4
+    assert candidate('john doe', 'john') == 1
+",how_many_times,"def how_many_times(var_1: str, var_2: str) -> int:
+    """""" Find how many times a given substring can be found in the original string. Count overlaping cases.
+    >>> how_many_times('', 'a')
+    0
+    >>> how_many_times('aaa', 'a')
+    3
+    >>> how_many_times('aaaa', 'aa')
+    3
+    """"""","def func_1(var_1: str, var_2: str) -> int:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1('', 'a')
+0
+>>> func_1('aaa', 'a')
+3
+>>> func_1('aaaa', 'aa')
+3""""""",0.05423728813559322,0.5694915254237288,"count = 0
+    start = 0
+    while True:
+        start = string.find(substring, start)
+        if start == -1:
+            break
+        count += 1
+        start += 1
+    return count","if not var_2:
+        return 0
+    count = 0
+    start = 0
+    while True:
+        start = var_1.find(var_2, start)
+        if start == -1:
+            break
+        count += 1
+        start += 1
+    return count","count = 0
+    start = 0
+    while True:
+        start = var_1.find(var_2, start)
+        if start == -1:
+            break
+        count += 1
+        start += 1
+    return count",0.2790697674418604,0.19607843137254902,0.22222222222222224,True,True,True,,,
+HumanEval/19,"from typing import List
+
+
+def sort_numbers(numbers: str) -> str:
+    """""" Input is a space-delimited string of numberals from 'zero' to 'nine'.
+    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.
+    Return the string with numbers sorted from smallest to largest
+    >>> sort_numbers('three one five')
+    'one three five'
+    """"""
+","    value_map = {
+        'zero': 0,
+        'one': 1,
+        'two': 2,
+        'three': 3,
+        'four': 4,
+        'five': 5,
+        'six': 6,
+        'seven': 7,
+        'eight': 8,
+        'nine': 9
+    }
+    return ' '.join(sorted([x for x in numbers.split(' ') if x], key=lambda x: value_map[x]))
+","
+
+METADATA = {
+    'author': 'jt',
+    'dataset': 'test'
+}
+
+
+def check(candidate):
+    assert candidate('') == ''
+    assert candidate('three') == 'three'
+    assert candidate('three five nine') == 'three five nine'
+    assert candidate('five zero four seven nine eight') == 'zero four five seven eight nine'
+    assert candidate('six five four three two one zero') == 'zero one two three four five six'
+",sort_numbers,"from typing import List
+
+def sort_numbers(var_1: str) -> str:
+    """""" Input is a space-delimited string of numberals from 'zero' to 'nine'.
+    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.
+    Return the string with numbers sorted from smallest to largest
+    >>> sort_numbers('three one five')
+    'one three five'
+    """"""","from typing import List
+
+def func_1(var_1: str) -> str:
+    """"""The function should process the inputs into outputs as shown in the examples below.
+>>> func_1('three one five')
+'one three five'""""""",0.02349869451697128,0.6266318537859008,"word_to_num = {
+        'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4,
+        'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9
+    }
+    num_to_word = {v: k for k, v in word_to_num.items()}
+    nums = numbers.split()
+    sorted_nums = sorted(nums, key=lambda x: word_to_num[x])
+    return ' '.join(sorted_nums)","words = var_1.split()
+    order = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+    words.sort(key=lambda x: order.index(x))
+    return ' '.join(words)","words = var_1.split()
+    words.sort()
+    return ' '.join(words)",0.6021505376344085,0.4307692307692308,0.125,True,True,False,,,"Error while running check(candidate):
+Traceback (most recent call last):
+  File ""/tmp/ipykernel_41713/743213871.py"", line 104, in run_humaneval_test
+    check_fn(func)
+  File ""<string>"", line 12, in check
+AssertionError
+"

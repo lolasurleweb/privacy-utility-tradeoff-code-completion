@@ -1,0 +1,6 @@
+datasets>=4.4
+matplotlib>=3.10
+openai>=2.9
+pandas>=2.3
+python-levenshtein>=0.27
+rouge-score>=0.1
